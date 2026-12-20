@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: raw
+    meta:
+      external_location: "read_csv('../../00dados/{name}.csv', header = true, all_varchar = true)"
+    tables:
+      - name: consumo_diario
+      - name: faturas
+      - name: billing_contas
+      - name: crm_clientes
+      - name: crm_segmento_historico
+      - name: creditos
+      - name: tickets

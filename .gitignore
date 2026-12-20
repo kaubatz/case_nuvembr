@@ -13,3 +13,7 @@ desktop.ini
 ~$*
 old/
 00 arquivos/*.pdf
+
+# dbt
+dbt/nuvembr/dev.duckdb
+dbt/nuvembr/target/
