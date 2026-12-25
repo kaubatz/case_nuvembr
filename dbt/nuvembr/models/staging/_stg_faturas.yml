@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: stg_faturas
+    columns:
+      - name: fatura_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: status
+        data_tests:
+          - not_null
+          - accepted_values:
+              name: faturas_status_invalidos
+              arguments:
+                values:
+                  - ABERTA
+                  - CANCELADA
+                  - PAGA
+                  - VENCIDA
+              config:
+                severity: error
+                # warn_if: "> 0"
+                # error_if: "> 2"    
+                fail_calc: "coalesce(sum(n_records),0)"

@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: stg_billing_contas
+    columns:
+      - name: conta_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: cliente_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_crm_clientes')
+                field: cliente_id
