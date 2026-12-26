@@ -26,3 +26,7 @@ models:
       - name: valor_liquido
         data_tests:
           - non_negative
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: true

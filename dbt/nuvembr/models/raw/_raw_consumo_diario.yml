@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: raw_consumo_diario
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - data
+              - conta_id
+              - produto
+              - regiao
+          config:
+            severity: warn              
