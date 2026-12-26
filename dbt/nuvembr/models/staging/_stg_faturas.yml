@@ -7,7 +7,6 @@ models:
         data_tests:
           - unique
           - not_null
-
       - name: status
         data_tests:
           - not_null
@@ -24,3 +23,6 @@ models:
                 # warn_if: "> 0"
                 # error_if: "> 2"    
                 fail_calc: "coalesce(sum(n_records),0)"
+      - name: valor_liquido
+        data_tests:
+          - non_negative
