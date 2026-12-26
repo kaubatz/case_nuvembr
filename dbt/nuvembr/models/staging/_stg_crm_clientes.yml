@@ -2,8 +2,36 @@ version: 2
 
 models:
   - name: stg_crm_clientes
+    description: "Cadastro de clientes do CRM com o segmento atual"
     columns:
       - name: cliente_id
+        data_type: varchar
+        description: "Identificador unico do cliente"      
         data_tests:
           - unique
           - not_null
+
+      - name: razao_social
+        data_type: varchar
+        description: "Razão social do cliente"
+
+      - name: cnpj_raiz
+        data_type: varchar
+        description: "CNPJ raiz do cliente"
+
+      - name: segmento
+        data_type: varchar
+        description: "Segmento atual do cliente"
+
+      - name: canal
+        data_type: varchar
+        description: "Canal de contratacao do cliente"
+
+      - name: uf
+        data_type: varchar
+        description: "UF do cliente"
+
+      - name: data_inicio
+        data_type: date
+        description: "Data de inicio do cadastro do cliente"
+

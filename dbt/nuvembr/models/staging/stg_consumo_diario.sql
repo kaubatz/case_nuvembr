@@ -1,5 +1,5 @@
 with origem as (
-    /*select * from {{source('raw', 'consumo_diario')}}*/
+    {# select * from {{source('raw', 'consumo_diario')}} #}
     select * from {{ref('raw_consumo_diario')}}
 ),
 
@@ -37,3 +37,6 @@ select
     carregado_em
 from dedup
 where rn = 1
+
+
+
