@@ -10,3 +10,5 @@ models:
               - conta_id
               - produto
               - regiao
+          config:
+            severity: error
