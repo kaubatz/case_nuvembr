@@ -9,9 +9,17 @@ with origem as (
         conta_id, 
         competencia,
         try_cast(concat(competencia,'-01') as date) competencia_data,
+        
+        {{ cast_decimal('valor_bruto') }} as valor_bruto,
+        {{ cast_decimal('valor_creditos') }} as valor_creditos,
+        {{ cast_decimal('valor_liquido') }} as valor_liquido,
+
+        {#
         try_cast(valor_bruto as decimal(18,2)) valor_bruto,
         try_cast(valor_creditos as decimal(18,2)) valor_creditos,
         try_cast(valor_liquido as decimal(18,2)) valor_liquido,
+        #}
+
         status,
         try_cast(data_emissao as date) data_emissao,
         fatura_substituta_id
