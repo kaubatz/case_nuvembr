@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: vw_kpis_mensais
+    description: "Um mês por linha: receita, crescimento, clientes, NRR e perdas."
+    columns:
+      - name: competencia_key
+        data_tests:
+          - unique
+          - not_null
+
+  - name: vw_receita_mensal
+    description: "Mês × segmento."
+    columns:
+      - name: segmento
+        data_tests:
+          - not_null
+
+  - name: vw_cliente_mes
+    description: "Cliente × mês, base de churn e NRR."
+
+  - name: vw_concentracao_clientes
+    description: "Um cliente por linha, com ranking e participação na receita."
+    columns:
+      - name: posicao
+        data_tests:
+          - unique
+          - not_null
+      - name: cliente_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: vw_suporte_mensal
+    description: "Um mês de abertura por linha, sem os tickets anteriores à conta."
+    columns:
+      - name: mes_abertura
+        data_tests:
+          - unique
+          - not_null

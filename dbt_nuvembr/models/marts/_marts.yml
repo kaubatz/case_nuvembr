@@ -1,0 +1,201 @@
+version: 2
+
+models:
+  - name: dim_data
+    description: "Um dia por linha, 2025 a 2026."
+    columns:
+      - name: data_key
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_cliente
+    description: "SCD2: cliente × período do segmento."
+    columns:
+      - name: cliente_sk
+        data_tests:
+          - unique
+          - not_null
+      - name: cliente_id
+        data_tests:
+          - not_null
+
+  - name: dim_conta
+    description: "Uma conta por linha."
+    columns:
+      - name: conta_sk
+        data_tests:
+          - unique
+          - not_null
+      - name: conta_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_produto
+    description: "Um produto por linha, com categoria de negócio."
+    columns:
+      - name: produto_sk
+        data_tests:
+          - unique
+          - not_null
+      - name: produto
+        data_tests:
+          - unique
+          - not_null
+      - name: categoria
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Computação, Kubernetes, Armazenamento, Banco de dados, Rede]
+
+  - name: fato_consumo_diario
+    description: "Dia × conta × produto × região. Consumo medido, não é a receita oficial."
+    columns:
+      - name: data_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_data')
+                field: data_key
+      - name: conta_sk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_conta')
+                field: conta_sk
+      - name: cliente_sk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_cliente')
+                field: cliente_sk
+      - name: produto_sk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_produto')
+                field: produto_sk
+
+  - name: fato_fatura
+    description: "Uma fatura por linha. Receita oficial é o valor_liquido com is_valida."
+    columns:
+      - name: fatura_id
+        data_tests:
+          - unique
+          - not_null
+      - name: competencia_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_data')
+                field: data_key
+      - name: emissao_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_data')
+                field: data_key
+      - name: conta_sk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_conta')
+                field: conta_sk
+      - name: cliente_sk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_cliente')
+                field: cliente_sk
+
+  - name: fato_credito
+    description: "Um crédito concedido por linha."
+    columns:
+      - name: credito_id
+        data_tests:
+          - unique
+          - not_null
+      - name: competencia_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_data')
+                field: data_key
+      - name: conta_sk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_conta')
+                field: conta_sk
+      - name: cliente_sk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_cliente')
+                field: cliente_sk
+
+  - name: fato_ticket
+    description: "Um chamado por linha."
+    columns:
+      - name: ticket_id
+        data_tests:
+          - unique
+          - not_null
+      - name: abertura_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_data')
+                field: data_key
+      - name: conta_sk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_conta')
+                field: conta_sk
+      - name: cliente_sk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_cliente')
+                field: cliente_sk
+
+  - name: fato_conciliacao_mensal
+    description: "Conta × competência: medido, faturado e créditos."
+    columns:
+      - name: competencia_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_data')
+                field: data_key
+      - name: conta_sk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_conta')
+                field: conta_sk
+      - name: cliente_sk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_cliente')
+                field: cliente_sk

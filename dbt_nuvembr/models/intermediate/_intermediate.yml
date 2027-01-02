@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: int_consumo_enriquecido
+    description: Consumo diário com o cliente e o segmento vigente no dia.
+    columns:
+      - name: cliente_id
+        data_tests: [not_null]
+      - name: segmento
+        data_tests: [not_null]
+
+  - name: int_faturas_enriquecidas
+    description: Uma fatura por linha, com o cliente e o segmento no fim da competência.
+    columns:
+      - name: fatura_id
+        data_tests: [unique, not_null]
+      - name: cliente_id
+        data_tests: [not_null]
+      - name: segmento
+        data_tests: [not_null]
+
+  - name: int_creditos_enriquecidos
+    description: Um crédito por linha, com cliente, segmento e marcações DQ-06 e DQ-07.
+    columns:
+      - name: credito_id
+        data_tests: [unique, not_null]
+      - name: cliente_id
+        data_tests: [not_null]
+      - name: segmento
+        data_tests: [not_null]
+      - name: flag_credito_fora_regra
+        data_tests: [not_null]
+
+  - name: int_tickets_enriquecidos
+    description: Um chamado por linha, com cliente, segmento e marcação DQ-10.
+    columns:
+      - name: ticket_id
+        data_tests: [unique, not_null]
+      - name: cliente_id
+        data_tests: [not_null]
+      - name: segmento
+        data_tests: [not_null]
+      - name: flag_ticket_antes_da_conta
+        data_tests: [not_null]
+
+  - name: int_conciliacao_mensal
+    description: Conta × competência, comparando medido, faturado e créditos (DQ-03 e DQ-08).
+    columns:
+      - name: cliente_id
+        data_tests: [not_null]
+      - name: status_conciliacao
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [OK, FATURADO A MENOR, FATURADO A MAIOR, SEM FATURA, SEM CONSUMO]
+
+  - name: int_cliente_mensal
+    description: Cliente × competência com receita do mês e do mês anterior, base de churn e NRR.

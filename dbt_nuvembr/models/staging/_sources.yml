@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Cópia fiel dos CSVs, tudo texto. Carregada por ingestao/carregar_raw.py.
+    tables:
+      - name: billing_contas
+      - name: consumo_diario
+      - name: creditos
+      - name: crm_clientes
+      - name: crm_segmento_historico
+      - name: faturas
+      - name: tickets

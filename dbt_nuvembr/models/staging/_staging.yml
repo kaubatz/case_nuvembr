@@ -1,0 +1,182 @@
+version: 2
+
+models:
+  - name: stg_crm_clientes
+    description: Um cliente por linha.
+    columns:
+      - name: cliente_id
+        data_tests:
+          - unique
+          - not_null
+      - name: cnpj_raiz
+        data_tests:
+          - unique
+          - not_null
+      - name: segmento_atual
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [SMB, Mid, Enterprise]
+      - name: data_inicio
+        data_tests:
+          - not_null
+
+  - name: stg_crm_segmento_historico
+    description: Um período de segmento por cliente.
+    columns:
+      - name: cliente_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_crm_clientes')
+                field: cliente_id
+      - name: segmento
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [SMB, Mid, Enterprise]
+      - name: valido_de
+        data_tests:
+          - not_null
+
+  - name: stg_billing_contas
+    description: Uma conta por linha, sempre com cliente (DQ-05).
+    columns:
+      - name: conta_id
+        data_tests:
+          - unique
+          - not_null
+      - name: cliente_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_crm_clientes')
+                field: cliente_id
+      - name: data_criacao
+        data_tests:
+          - not_null
+
+  - name: stg_consumo_diario
+    description: Dia × conta × produto × região, sem lote repetido (DQ-01) e em GB-dia (DQ-02).
+    columns:
+      - name: data
+        data_tests:
+          - not_null
+      - name: conta_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_billing_contas')
+                field: conta_id
+      - name: produto
+        data_tests:
+          - not_null
+      - name: regiao
+        data_tests:
+          - not_null
+      - name: unidade
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [GB-dia, GB, vCPU-hora, no-hora, instancia-hora]
+      - name: receita
+        data_tests:
+          - not_null
+
+  - name: stg_faturas
+    description: Uma fatura por linha, com líquido recalculado (DQ-04).
+    columns:
+      - name: fatura_id
+        data_tests:
+          - unique
+          - not_null
+      - name: conta_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_billing_contas')
+                field: conta_id
+      - name: competencia_data
+        data_tests:
+          - not_null
+      - name: valor_liquido
+        data_tests:
+          - not_null
+      - name: status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [PAGA, CANCELADA, VENCIDA, ABERTA]
+      - name: fatura_substituta_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_faturas')
+                field: fatura_id
+
+  - name: stg_creditos
+    description: Um crédito por linha; ticket_id vem da descrição dos créditos SLA.
+    columns:
+      - name: credito_id
+        data_tests:
+          - unique
+          - not_null
+      - name: conta_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_billing_contas')
+                field: conta_id
+      - name: competencia_data
+        data_tests:
+          - not_null
+      - name: tipo
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [PROMOCIONAL, SLA, COMERCIAL]
+      - name: valor
+        data_tests:
+          - not_null
+      - name: ticket_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_tickets')
+                field: ticket_id
+
+  - name: stg_tickets
+    description: Um chamado por linha, com as datas em UTC-3 (DQ-09).
+    columns:
+      - name: ticket_id
+        data_tests:
+          - unique
+          - not_null
+      - name: conta_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_billing_contas')
+                field: conta_id
+      - name: aberto_em
+        data_tests:
+          - not_null
+      - name: horas_resolucao
+        data_tests:
+          - not_null
+      - name: severidade
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [S1, S2, S3, S4]

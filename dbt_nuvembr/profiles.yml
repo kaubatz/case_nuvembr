@@ -1,0 +1,8 @@
+nuvembr:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../nuvembr.duckdb
+      schema: stg
+      threads: 4

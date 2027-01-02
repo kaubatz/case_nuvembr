@@ -1,0 +1,32 @@
+Metadata-Version: 2.5
+Name: cadwyn-core
+Version: 9.1.0
+Summary: Cadwyn's Stripe-like API versioning without FastAPI
+Project-URL: Source code, https://github.com/zmievsa/cadwyn
+Project-URL: Documentation, https://docs.cadwyn.dev
+Author-email: Stanislav Zmiev <zmievsa@gmail.com>
+License-Expression: MIT
+License-File: LICENSE
+Classifier: Development Status :: 5 - Production/Stable
+Classifier: Framework :: Pydantic
+Classifier: Intended Audience :: Developers
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Programming Language :: Python :: 3
+Classifier: Programming Language :: Python :: 3.11
+Classifier: Programming Language :: Python :: 3.12
+Classifier: Programming Language :: Python :: 3.13
+Classifier: Programming Language :: Python :: 3.14
+Classifier: Typing :: Typed
+Requires-Python: >=3.11
+Requires-Dist: pydantic>=2.12.0
+Requires-Dist: typing-extensions>=4.8.0
+Requires-Dist: typing-inspection>=0.4.0
+Description-Content-Type: text/markdown
+
+# cadwyn-core
+
+The parts of [Cadwyn](https://github.com/zmievsa/cadwyn) that work without FastAPI: versions, version changes, data migrations, and the models of every version.
+
+It only needs Pydantic. Import everything from `cadwyn_core`, and the errors from `cadwyn_core.exceptions`. [Without FastAPI](https://github.com/zmievsa/cadwyn/blob/main/docs/how_to/migrate_data_outside_of_routes.md#without-fastapi) shows how to use it.
+
+Install `cadwyn` to version a FastAPI app. It installs the same version of `cadwyn-core` and exports the same objects, with `SchemaGenerator` in `cadwyn.schema_generation` and the errors in `cadwyn.exceptions`.

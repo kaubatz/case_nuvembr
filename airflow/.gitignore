@@ -1,0 +1,5 @@
+*
+!.gitignore
+!iniciar.sh
+!dags/
+!dags/*.py
